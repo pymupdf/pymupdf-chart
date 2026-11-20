@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymupdf-chart"
+dynamic = ["version"]
+description = "Chart detection and chart-to-table extraction for use with PyMuPDF"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"}
+authors = [{name = "Artifex", email = "support@artifex.com"}]
+dependencies = ["numpy", "onnxruntime", "pillow"]
+
+[project.optional-dependencies]
+table = ["torch>=2.4", "torchvision", "transformers>=5.13,<6", "huggingface_hub>=0.34"]
+test = ["pytest"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pymupdf_chart.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pymupdf_chart = ["resources/*.onnx", "resources/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs PyTorch, Transformers and a CUDA GPU; downloads the chart model on first use",
+]

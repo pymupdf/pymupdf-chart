@@ -1,0 +1,52 @@
+{
+ "bar_chart": {
+  "page_image": "bar_chart_page_1024.png",
+  "page_size": [
+   724,
+   1024
+  ],
+  "boxes_px": [
+   [
+    98.61,
+    253.85,
+    610.87,
+    631.91
+   ]
+  ],
+  "scores": [
+   0.970765
+  ],
+  "crop_image": "bar_chart_crop.png",
+  "crop_size": [
+   851,
+   631
+  ],
+  "raw": "Category | Revenue\nQ1 | 12\nQ2 | 27\nQ3 | 18\nQ4 | 35",
+  "markdown": "| Category | Revenue |\n| --- | --- |\n| Q1 | 12 |\n| Q2 | 27 |\n| Q3 | 18 |\n| Q4 | 35 |"
+ },
+ "two_series": {
+  "page_image": "two_series_page_1024.png",
+  "page_size": [
+   724,
+   1024
+  ],
+  "boxes_px": [
+   [
+    98.07,
+    257.13,
+    610.62,
+    637.92
+   ]
+  ],
+  "scores": [
+   0.969903
+  ],
+  "crop_image": "two_series_crop.png",
+  "crop_size": [
+   852,
+   636
+  ],
+  "raw": "Category | North | South\nQ1 | 10.2 | 25\nQ2 | 20 | 5\nQ3 | 30 | 35\nQ4 | 15 | 20",
+  "markdown": "| Category | North | South |\n| --- | --- | --- |\n| Q1 | 10.2 | 25 |\n| Q2 | 20 | 5 |\n| Q3 | 30 | 35 |\n| Q4 | 15 | 20 |"
+ }
+}
