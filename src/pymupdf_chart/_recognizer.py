@@ -76,7 +76,33 @@ def _import_dependencies():
         raise ImportError(
             "chart_to_table needs PyTorch, Transformers and huggingface_hub;"
             ' install them with: pip install "pymupdf-chart[table]"') from exc
+    _check_torchvision()
     return torch, transformers, huggingface_hub
+
+
+def _check_torchvision():
+    """
+    Raise a readable error when the installed torchvision cannot be imported.
+
+    Transformers imports torchvision when it is installed.  A torchvision that
+    does not fit the installed torch fails there, after the model has been
+    downloaded, with an error that does not name the cause.
+    """
+    try:
+        import torchvision  # noqa: F401
+    except ModuleNotFoundError as exc:
+        if exc.name == "torchvision":
+            return      # not installed: nothing to check
+        cause = exc
+    except Exception as exc:
+        cause = exc
+    else:
+        return
+    raise ImportError(
+        "chart_to_table could not import the installed torchvision"
+        f" ({type(cause).__name__}: {cause}); torch and torchvision probably do"
+        " not match, reinstall both together following the instructions on"
+        " pytorch.org") from cause
 
 
 def _resolve_device(torch, device):
