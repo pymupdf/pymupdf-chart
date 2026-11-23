@@ -84,8 +84,8 @@ def _check_torchvision():
     """
     Raise a readable error when the installed torchvision cannot be imported.
 
-    Transformers imports torchvision when it is installed.  A torchvision that
-    does not fit the installed torch fails there, after the model has been
+    Transformers imports torchvision when it is installed.  A torchvision whose
+    compiled extension did not load fails there, after the model has been
     downloaded, with an error that does not name the cause.
     """
     try:
@@ -100,9 +100,11 @@ def _check_torchvision():
         return
     raise ImportError(
         "chart_to_table could not import the installed torchvision"
-        f" ({type(cause).__name__}: {cause}); torch and torchvision probably do"
-        " not match, reinstall both together following the instructions on"
-        " pytorch.org") from cause
+        f" ({type(cause).__name__}: {cause}). To see why, set the environment"
+        " variable TORCHVISION_WARN_WHEN_EXTENSION_LOADING_FAILS=1 and run"
+        ' python -c "import torchvision". Common causes are a torchvision'
+        " build that does not match the installed torch, and a system policy"
+        " that blocks its libraries.") from cause
 
 
 def _resolve_device(torch, device):

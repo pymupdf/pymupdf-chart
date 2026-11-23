@@ -78,7 +78,7 @@ def test_torchvision_that_fails_to_import_is_reported(python_subprocess, tmp_pat
             text = str(exc)
             assert "could not import the installed torchvision" in text, text
             assert "RuntimeError: operator torchvision::nms does not exist" in text, text
-            assert "pytorch.org" in text, text
+            assert "TORCHVISION_WARN_WHEN_EXTENSION_LOADING_FAILS=1" in text, text
             assert isinstance(exc.__cause__, RuntimeError), repr(exc.__cause__)
         else:
             raise AssertionError("a torchvision that fails to import was accepted")
