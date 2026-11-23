@@ -16,6 +16,10 @@ dependencies = ["numpy", "onnxruntime", "pillow"]
 table = ["torch>=2.4", "torchvision", "transformers>=5.13,<6", "huggingface_hub>=0.34"]
 test = ["pytest"]
 
+[project.urls]
+Source = "https://github.com/pymupdf/pymupdf-chart"
+Tracker = "https://github.com/pymupdf/pymupdf-chart/issues"
+
 [tool.setuptools.dynamic]
 version = {attr = "pymupdf_chart.__version__"}
 
