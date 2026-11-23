@@ -99,11 +99,11 @@ for region in detect_charts(page_image):
 
 The chart model used by `chart_to_table` is about 1.85 GB. It is not part of
 the package. On the first call it is downloaded from the Hugging Face
-repository `artifex-software/pymupdf-chart` into the Hugging Face cache, and
-later calls use the cached copy. The repository revision is pinned in the
-package, and every model file is checked against a pinned SHA-256 digest once
-per process before the model is loaded. `detect_charts` never downloads
-anything.
+repository `artifex-software/pymupdf-chart-to-table` into the Hugging Face
+cache, and later calls use the cached copy. The repository revision is pinned
+in the package, and every model file is checked against a pinned SHA-256
+digest once per process before the model is loaded. `detect_charts` never
+downloads anything.
 
 Nothing is downloaded when a call cannot succeed: the image, the optional
 dependencies and the GPU are checked first.
@@ -117,7 +117,7 @@ over the variable. A local folder that is missing or incomplete is an error;
 there is no fallback to downloading. To fill such a folder:
 
 ```
-hf download artifex-software/pymupdf-chart --revision 5c5f87460f3758e8d4852895b52f601571f50f24 --local-dir ./pymupdf-chart-model
+hf download artifex-software/pymupdf-chart-to-table --revision 5c5f87460f3758e8d4852895b52f601571f50f24 --local-dir ./pymupdf-chart-model
 ```
 
 ## Input notes

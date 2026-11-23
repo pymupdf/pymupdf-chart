@@ -15,7 +15,7 @@ from pathlib import Path
 from . import _images
 from ._postprocess import ChartTable, _table_from_raw
 
-REPO_ID = "artifex-software/pymupdf-chart"
+REPO_ID = "artifex-software/pymupdf-chart-to-table"
 REVISION = "5c5f87460f3758e8d4852895b52f601571f50f24"
 MODEL_FILES = {
     "chat_template.jinja": "2f27812dab7f333e471884e0c803d807f11953d5453140dfb1aaba234f872bc8",
