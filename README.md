@@ -151,7 +151,8 @@ hf download artifex-software/pymupdf-chart-to-table --revision 5c5f87460f3758e8d
 - `chart_to_table`: the `table` extra and an NVIDIA GPU with CUDA and about
   2 GB of free GPU memory. CPU is not supported.
 - Tested on Linux x86-64 with Python 3.12, PyTorch 2.12 and 2.15 with CUDA,
-  and Transformers 5.13 and 5.23.
+  and Transformers 5.13 and 5.23, and on Windows 11 with Python 3.13,
+  PyTorch 2.15 with CUDA and Transformers 5.23.
 
 ## Licensing
 
