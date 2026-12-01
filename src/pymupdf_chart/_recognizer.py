@@ -29,6 +29,8 @@ MODEL_FILES = {
 MODEL_DIR_ENV = "PYMUPDF_CHART_MODEL_DIR"
 PROMPT = "Chart Recognition:"
 MAX_NEW_TOKENS = 2048
+CUDA_DTYPE = "bfloat16"
+MPS_DTYPE = "float32"   # not yet confirmed on Apple hardware
 
 _load_lock = threading.Lock()
 _generate_lock = threading.Lock()
@@ -107,11 +109,28 @@ def _check_torchvision():
         " that blocks its libraries.") from cause
 
 
+def _mps_available(torch):
+    backend = getattr(torch.backends, "mps", None)
+    return backend is not None and backend.is_available()
+
+
 def _resolve_device(torch, device):
-    name = "cuda" if device is None else str(device)
+    if device is None:
+        if torch.cuda.is_available():
+            return "cuda"
+        if _mps_available(torch):
+            return "mps"
+        raise RuntimeError("chart_to_table needs a CUDA GPU or an Apple GPU"
+                           " (MPS); CPU is not supported")
+    name = str(device)
+    if name == "mps":
+        if not _mps_available(torch):
+            raise RuntimeError("device 'mps' was requested, but this PyTorch"
+                               " has no usable Apple GPU (MPS)")
+        return name
     if not name.startswith("cuda"):
-        raise ValueError(f"device must be a CUDA device such as 'cuda' or"
-                         f" 'cuda:1', not {name!r}")
+        raise ValueError(f"device must be 'mps' or a CUDA device such as 'cuda'"
+                         f" or 'cuda:1', not {name!r}")
     try:
         parsed = torch.device(name)
     except (RuntimeError, ValueError) as exc:
@@ -174,9 +193,10 @@ def _load(folder, device, torch, transformers):
             _verify(folder)
             processor = transformers.AutoProcessor.from_pretrained(
                 str(folder), trust_remote_code=False)
+            dtype = getattr(torch, MPS_DTYPE if device == "mps" else CUDA_DTYPE)
             model = (
                 transformers.AutoModelForImageTextToText.from_pretrained(
-                    str(folder), dtype=torch.bfloat16, trust_remote_code=False)
+                    str(folder), dtype=dtype, trust_remote_code=False)
                 .to(device)
                 .eval()
             )
