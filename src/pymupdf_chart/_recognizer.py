@@ -29,8 +29,7 @@ MODEL_FILES = {
 MODEL_DIR_ENV = "PYMUPDF_CHART_MODEL_DIR"
 PROMPT = "Chart Recognition:"
 MAX_NEW_TOKENS = 2048
-CUDA_DTYPE = "bfloat16"
-MPS_DTYPE = "float32"   # not yet confirmed on Apple hardware
+DTYPE = "bfloat16"
 
 _load_lock = threading.Lock()
 _generate_lock = threading.Lock()
@@ -47,8 +46,9 @@ def chart_to_table(image, *, device=None, model_dir=None) -> ChartTable:
     image     : a single chart, cropped.  PIL.Image.Image, str or os.PathLike
                 path, or numpy.ndarray of dtype uint8 with shape (H, W, 3) (RGB)
                 or (H, W) (gray).  Transparency is composited on white.
-    device    : a CUDA device name such as "cuda" or "cuda:1".  None means
-                "cuda".  CPU is not supported.
+    device    : "mps" (Apple GPU) or a CUDA device name such as "cuda" or
+                "cuda:1".  None means CUDA when it is available, otherwise
+                the Apple GPU.  CPU is not supported.
     model_dir : a local folder holding the model files.  When None, the
                 PYMUPDF_CHART_MODEL_DIR environment variable is used, and when
                 that is unset the pinned model is taken from the Hugging Face
@@ -193,10 +193,10 @@ def _load(folder, device, torch, transformers):
             _verify(folder)
             processor = transformers.AutoProcessor.from_pretrained(
                 str(folder), trust_remote_code=False)
-            dtype = getattr(torch, MPS_DTYPE if device == "mps" else CUDA_DTYPE)
             model = (
                 transformers.AutoModelForImageTextToText.from_pretrained(
-                    str(folder), dtype=dtype, trust_remote_code=False)
+                    str(folder), dtype=getattr(torch, DTYPE),
+                    trust_remote_code=False)
                 .to(device)
                 .eval()
             )

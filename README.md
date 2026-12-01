@@ -8,7 +8,7 @@ The package has two functions:
   bounding boxes. It runs on CPU with ONNX Runtime and a small bundled
   detector.
 - `chart_to_table(image)` reads the data table behind one cropped chart image.
-  It runs a vision-language chart model on a CUDA GPU.
+  It runs a vision-language chart model on a CUDA GPU or an Apple GPU.
 
 Neither function needs PyMuPDF. Both take a `PIL.Image.Image`, a file path or
 a `numpy.ndarray`, so the images can come from PyMuPDF or from anywhere else.
@@ -27,9 +27,15 @@ Chart detection and chart-to-table extraction:
 pip install "pymupdf-chart[table]"
 ```
 
-`chart_to_table` requires a CUDA build of PyTorch. If pip installs a CPU-only
-PyTorch on your system, install a CUDA build first, following the instructions
-on pytorch.org, and then install `pymupdf-chart[table]`.
+`chart_to_table` needs a GPU. On Linux and Windows that is a CUDA build of
+PyTorch. If pip installs a CPU-only PyTorch on your system, install a CUDA
+build first, following the instructions on pytorch.org, and then install
+`pymupdf-chart[table]`. On a Mac with Apple Silicon the standard PyTorch
+build is enough.
+
+The package needs Python 3.11 or later. The `python3` that comes with macOS
+can be older, so check `python3 --version` and create the environment with a
+newer interpreter if needed, for example `python3.12 -m venv venv`.
 
 ## Examples
 
@@ -59,7 +65,8 @@ print(table.raw)            # the model's decoded output
 
 `table.rows` holds the cells as strings, header row first. It is empty when the
 model did not answer with a table, and `to_markdown()` then returns `""`.
-Pass `device="cuda:1"` to use another GPU.
+Without a `device` argument a CUDA GPU is used when there is one, otherwise
+the Apple GPU. Pass `device="cuda:1"` to use another CUDA GPU.
 
 ### From a PDF page
 
@@ -142,17 +149,20 @@ hf download artifex-software/pymupdf-chart-to-table --revision 5c5f87460f3758e8d
 - Boxes come from the image alone. They are not snapped to the text, vector
   graphics or images of the page, so axis labels or legends near the edge can
   be cut off. The 2 pt margin in the example above helps with that.
-- Output can differ slightly between PyTorch and Transformers versions.
+- Output can differ slightly between PyTorch and Transformers versions, and
+  between CUDA and Apple GPUs.
 
 ## Requirements
 
 - Python 3.11 or later.
 - `detect_charts`: NumPy, ONNX Runtime and Pillow, installed with the package.
-- `chart_to_table`: the `table` extra and an NVIDIA GPU with CUDA and about
-  2 GB of free GPU memory. CPU is not supported.
+- `chart_to_table`: the `table` extra and either an NVIDIA GPU with CUDA and
+  about 2 GB of free GPU memory, or a Mac with Apple Silicon. CPU is not
+  supported.
 - Tested on Linux x86-64 with Python 3.12, PyTorch 2.12 and 2.15 with CUDA,
   and Transformers 5.13 and 5.23, and on Windows 11 with Python 3.13,
-  PyTorch 2.15 with CUDA and Transformers 5.23.
+  PyTorch 2.15 with CUDA and Transformers 5.23. Also run on a Mac with Apple
+  Silicon with PyTorch 2.15 and Transformers 5.24.
 
 ## Licensing
 

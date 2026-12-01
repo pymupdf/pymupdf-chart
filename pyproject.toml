@@ -32,5 +32,5 @@ pymupdf_chart = ["resources/*.onnx", "resources/*.txt"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "gpu: needs PyTorch, Transformers and a CUDA GPU; downloads the chart model on first use",
+    "gpu: needs PyTorch, Transformers and a CUDA or Apple GPU; downloads the chart model on first use",
 ]
